@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 — Keyframe Animations</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .stage {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .orb-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .orb-label {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+    }
+
+    .orb {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+
+    /* EXERCISE 3a: Create a @keyframes called "pulse" that:
+       0%   — scale(1), opacity 1
+       50%  — scale(1.3), opacity 0.7
+       100% — scale(1), opacity 1
+       Then apply it to .orb--pulse with a 2s duration, infinite, ease-in-out */
+
+    .orb--pulse {
+      /* Apply the pulse animation here */
+    }
+
+    /* EXERCISE 3b: Create a @keyframes called "float" that:
+       0%, 100% — translateY(0)
+       50%      — translateY(-20px)
+       Apply to .orb--float with 3s duration, infinite, ease-in-out */
+
+    .orb--float {
+    }
+
+    /* EXERCISE 3c: Create a @keyframes called "spin" that goes
+       from rotate(0deg) to rotate(360deg).
+       Apply to .orb--spin with 1.5s, infinite, linear */
+
+    .orb--spin {
+      background: conic-gradient(var(--color-accent), var(--color-bg), var(--color-accent));
+    }
+
+    /* EXERCISE 3d: Create a multi-step "color-shift" keyframe:
+       0%   — background: var(--color-accent)
+       33%  — background: var(--color-success)
+       66%  — background: var(--color-warning)
+       100% — background: var(--color-accent)
+       Apply with 4s, infinite */
+
+    .orb--colors {
+    }
+
+    /* --- Bonus: Staggered entrance --- */
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 150px;
+      position: absolute;
+      bottom: 2rem;
+    }
+
+    /* EXERCISE 3e (Bonus): Create a @keyframes "grow-up" that goes from
+       height: 0 to the element's actual height (use height: var(--h)).
+       Apply it to .bar with 0.6s ease-out both.
+       (both = backwards fill during delay + forwards fill after completion)
+       The animation-delay on each .bar is already set in the HTML. */
+
+    .bar {
+      width: 24px;
+      background: var(--color-accent);
+      border-radius: 4px 4px 0 0;
+      /* Apply grow-up animation here */
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>03 — Keyframe Animations</h1>
+    <p class="subtitle">Define multi-step animations that run independently of user interaction</p>
+
+    <div class="playground playground--tall">
+      <div class="stage">
+        <div class="orb-group"><div class="orb orb--pulse"></div><span class="orb-label">pulse</span></div>
+        <div class="orb-group"><div class="orb orb--float"></div><span class="orb-label">float</span></div>
+        <div class="orb-group"><div class="orb orb--spin"></div><span class="orb-label">spin</span></div>
+        <div class="orb-group"><div class="orb orb--colors"></div><span class="orb-label">colors</span></div>
+      </div>
+
+      <div class="bar-chart">
+        <div class="bar" style="--h: 40px; animation-delay: 0s"></div>
+        <div class="bar" style="--h: 90px; animation-delay: 0.1s"></div>
+        <div class="bar" style="--h: 60px; animation-delay: 0.2s"></div>
+        <div class="bar" style="--h: 120px; animation-delay: 0.3s"></div>
+        <div class="bar" style="--h: 80px; animation-delay: 0.4s"></div>
+        <div class="bar" style="--h: 140px; animation-delay: 0.5s"></div>
+        <div class="bar" style="--h: 50px; animation-delay: 0.6s"></div>
+        <div class="bar" style="--h: 100px; animation-delay: 0.7s"></div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> <code>@keyframes name { from {} to {} }</code> or percentage steps.
+      Animation properties: <code>animation-name</code>, <code>animation-duration</code>,
+      <code>animation-iteration-count</code>, <code>animation-direction</code>,
+      <code>animation-fill-mode</code> (<code>forwards</code> keeps the final state).
+    </div>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 3a</summary>
+      <pre><code>/* 3a */
+@keyframes pulse {
+  0%   { transform: scale(1); opacity: 1; }
+  50%  { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.orb--pulse {
+  animation: pulse 2s ease-in-out infinite;
+}</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 3b</summary>
+      <pre><code>/* 3b */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-20px); }
+}
+
+.orb--float {
+  animation: float 3s ease-in-out infinite;
+}</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 3c</summary>
+      <pre><code>/* 3c */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.orb--spin {
+  animation: spin 1.5s linear infinite;
+}</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 3d</summary>
+      <pre><code>/* 3d */
+@keyframes color-shift {
+  0%   { background: var(--color-accent); }
+  33%  { background: var(--color-success); }
+  66%  { background: var(--color-warning); }
+  100% { background: var(--color-accent); }
+}
+
+.orb--colors {
+  animation: color-shift 4s ease infinite;
+}</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 3e</summary>
+      <pre><code>/* 3e */
+@keyframes grow-up {
+  from { height: 0; }
+  to   { height: var(--h); }
+}
+
+.bar {
+  height: var(--h);
+  animation: grow-up 0.6s ease-out both;
+}</code></pre>
+    </details>
+  </div>
+</body>
+</html>

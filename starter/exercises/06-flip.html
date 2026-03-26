@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 — The FLIP Technique</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .grid {
+      display: grid;
+      gap: 0.75rem;
+      width: 100%;
+      transition: none;
+    }
+
+    .grid--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--1 {
+      grid-template-columns: 1fr;
+    }
+
+    .grid__item {
+      background: var(--color-accent);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: #fff;
+      /* Items will be animated via JS — no CSS transition here */
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>06 — The FLIP Technique</h1>
+    <p class="subtitle">Animate layout changes at 60fps: First, Last, Invert, Play</p>
+
+    <div class="controls">
+      <button class="btn btn--accent" onclick="changeLayout('grid--3')">3 Columns</button>
+      <button class="btn" onclick="changeLayout('grid--2')">2 Columns</button>
+      <button class="btn" onclick="changeLayout('grid--1')">1 Column</button>
+      <button class="btn" onclick="shuffleItems()">Shuffle</button>
+    </div>
+
+    <div class="playground">
+      <div class="grid grid--3" id="grid">
+        <div class="grid__item">A</div>
+        <div class="grid__item">B</div>
+        <div class="grid__item">C</div>
+        <div class="grid__item">D</div>
+        <div class="grid__item">E</div>
+        <div class="grid__item">F</div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>FLIP stands for:</strong><br>
+      <strong>F</strong>irst — record the current position of each element<br>
+      <strong>L</strong>ast — make the DOM/layout change, then record the new position<br>
+      <strong>I</strong>nvert — use transform to move elements from their new position back to old position<br>
+      <strong>P</strong>lay — remove the inversion with an animation, so they smoothly fly to their new spot
+    </div>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal the solution</summary>
+      <pre><code>function flipAnimate(elements, changeFn) {
+  // FIRST: snapshot current positions
+  const firstRects = elements.map(el =&gt; el.getBoundingClientRect());
+
+  // Execute the layout change
+  changeFn();
+
+  // LAST: snapshot new positions
+  const lastRects = elements.map(el =&gt; el.getBoundingClientRect());
+
+  // INVERT and PLAY
+  elements.forEach((el, i) =&gt; {
+    // Cancel any in-flight FLIP animation
+    el.getAnimations().forEach(a =&gt; a.cancel());
+
+    const deltaX = firstRects[i].left - lastRects[i].left;
+    const deltaY = firstRects[i].top  - lastRects[i].top;
+
+    if (deltaX === 0 &amp;&amp; deltaY === 0) return;
+
+    el.animate([
+      { transform: `translate(${deltaX}px, ${deltaY}px)` },
+      { transform: 'translate(0, 0)' }
+    ], {
+      duration: 350,
+      easing: 'cubic-bezier(0.2, 0, 0, 1)',
+    });
+  });
+}</code></pre>
+    </details>
+  </div>
+
+  <script>
+    const grid = document.getElementById('grid');
+
+    /* EXERCISE 6a: Implement the FLIP animation.
+       The function receives an array of elements and should:
+       1. FIRST: Record each element's getBoundingClientRect()
+       2. Execute the layout change (call the `changeFn` callback)
+       3. LAST: Record the new getBoundingClientRect()
+       4. INVERT: Calculate deltaX and deltaY for each element
+       5. PLAY: Use element.animate() (WAAPI) to animate from the
+          inverted position back to transform: none.
+
+       Tip: Cancel any in-flight animations on each element before
+       starting new ones (el.getAnimations().forEach(a => a.cancel()))
+       so rapid clicks don't cause visual glitches.
+
+       Bonus: An alternative to WAAPI is to set the inverted transform,
+       force a reflow, add a CSS transition, then remove the transform. */
+
+    function flipAnimate(elements, changeFn) {
+      // Step 1 — FIRST: snapshot current positions
+      // const firstRects = ...
+
+      // Step 2 — Execute the layout change
+      changeFn();
+
+      // Step 3 — LAST: snapshot new positions
+      // const lastRects = ...
+
+      // Step 4 & 5 — INVERT and PLAY for each element
+      // elements.forEach((el, i) => { ... })
+    }
+
+    function changeLayout(className) {
+      const items = [...grid.children];
+      flipAnimate(items, () => {
+        grid.className = 'grid ' + className;
+      });
+    }
+
+    function shuffleItems() {
+      const items = [...grid.children];
+      flipAnimate(items, () => {
+        // Fisher-Yates shuffle
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+        // Re-append in shuffled order
+        items.forEach(item => grid.appendChild(item));
+      });
+    }
+  </script>
+</body>
+</html>

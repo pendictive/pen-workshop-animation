@@ -1,0 +1,234 @@
+/* ============================================
+   Base styles — don't modify this file
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #0f0f13;
+  --color-surface: #1a1a24;
+  --color-surface-hover: #24243a;
+  --color-border: #2a2a3e;
+  --color-text: #e4e4ef;
+  --color-text-muted: #8888a4;
+  --color-accent: #6c63ff;
+  --color-accent-light: #8b83ff;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --radius: 12px;
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-accent-light);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Index page */
+.workshop-index {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.workshop-index h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.workshop-index p {
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+
+.exercise-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exercise-list a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  transition: background 0.2s;
+}
+
+.exercise-list a:hover {
+  background: var(--color-surface-hover);
+  text-decoration: none;
+}
+
+.exercise-list .number {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  min-width: 2rem;
+}
+
+.exercise-list .label {
+  font-weight: 500;
+}
+
+.exercise-list .tag {
+  margin-left: auto;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+}
+
+/* Exercise page layout */
+.exercise-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.exercise-page h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.exercise-page .subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.exercise-page .back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+}
+
+/* Shared playground area */
+.playground {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.playground--tall {
+  min-height: 500px;
+}
+
+.playground--scroll {
+  min-height: auto;
+  height: 60vh;
+  overflow-y: auto;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Utility */
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: var(--color-surface-hover);
+}
+
+.btn--accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.btn--accent:hover {
+  background: var(--color-accent-light);
+}
+
+.hint {
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Solution reveal toggle */
+.solution-reveal {
+  margin-top: 1.5rem;
+}
+
+.solution-reveal summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--color-accent-light);
+  padding: 0.5rem 0;
+  user-select: none;
+}
+
+.solution-reveal summary:hover {
+  text-decoration: underline;
+}
+
+.solution-reveal pre {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-top: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.solution-reveal code {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}

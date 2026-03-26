@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 — Web Animations API</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .waapi-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .timeline-bar {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .timeline-bar input[type="range"] {
+      flex: 1;
+      accent-color: var(--color-accent);
+    }
+
+    .timeline-bar span {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      min-width: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>07 — Web Animations API</h1>
+    <p class="subtitle">Control animations from JavaScript — pause, reverse, scrub, and compose</p>
+
+    <div class="controls">
+      <button class="btn btn--accent" id="playBtn">Play</button>
+      <button class="btn" id="pauseBtn">Pause</button>
+      <button class="btn" id="reverseBtn">Reverse</button>
+      <button class="btn" id="cancelBtn">Cancel</button>
+    </div>
+
+    <div class="playground playground--tall">
+      <div class="waapi-stage">
+        <div class="dot" id="dot"></div>
+      </div>
+
+      <div class="timeline-bar">
+        <span id="timeLabel">0ms</span>
+        <input type="range" id="scrubber" min="0" max="2000" value="0">
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> <code>element.animate(keyframes, options)</code> returns an <code>Animation</code> object.
+      Control it with <code>.play()</code>, <code>.pause()</code>, <code>.reverse()</code>, <code>.cancel()</code>.
+      Scrub by setting <code>animation.currentTime</code>. Compose multiple animations on the same element
+      with <code>composite: 'add'</code>.
+    </div>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal the solution</summary>
+      <pre><code>// 7a: Circular path animation
+const radius = 120;
+const steps = 32;
+const keyframes = [];
+
+for (let i = 0; i &lt;= steps; i++) {
+  const angle = (i / steps) * Math.PI * 2;
+  keyframes.push({
+    transform: `translate(${Math.cos(angle) * radius - 20}px, ${Math.sin(angle) * radius - 20}px)`
+  });
+}
+
+const anim = dot.animate(keyframes, {
+  duration: 2000,
+  iterations: Infinity,
+  easing: 'linear',
+});
+anim.pause(); // Start paused
+
+// 7b: Control buttons
+playBtn.addEventListener('click', () =&gt; anim.play());
+pauseBtn.addEventListener('click', () =&gt; anim.pause());
+reverseBtn.addEventListener('click', () =&gt; anim.reverse());
+cancelBtn.addEventListener('click', () =&gt; anim.cancel());
+
+// 7c: Scrubber
+scrubber.addEventListener('input', (e) =&gt; {
+  anim.pause();
+  anim.currentTime = +e.target.value;
+  timeLabel.textContent = `${e.target.value}ms`;
+});
+
+// 7d: Composited pulse animation
+dot.animate([
+  { transform: 'scale(0)' },
+  { transform: 'scale(0.3)' },
+  { transform: 'scale(0)' }
+], {
+  duration: 800,
+  iterations: Infinity,
+  composite: 'add',
+});</code></pre>
+    </details>
+  </div>
+
+  <script>
+    const dot = document.getElementById('dot');
+    const scrubber = document.getElementById('scrubber');
+    const timeLabel = document.getElementById('timeLabel');
+
+    /* EXERCISE 7a: Create an animation using element.animate().
+       Animate the dot in a circular path:
+       - Use keyframes that combine translateX and translateY
+         to move in a circle (radius ~120px).
+       - Duration: 2000ms
+       - Iterations: Infinity
+       - Easing: 'ease-in-out'
+       Store the returned Animation object in `anim`. */
+
+    let anim; // = dot.animate([...], { ... });
+
+    /* EXERCISE 7b: Wire up the control buttons.
+       - Play: anim.play()
+       - Pause: anim.pause()
+       - Reverse: anim.reverse()
+       - Cancel: anim.cancel() */
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      // EXERCISE: play
+    });
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      // EXERCISE: pause
+    });
+    document.getElementById('reverseBtn').addEventListener('click', () => {
+      // EXERCISE: reverse
+    });
+    document.getElementById('cancelBtn').addEventListener('click', () => {
+      // EXERCISE: cancel
+    });
+
+    /* EXERCISE 7c: Wire up the scrubber.
+       On input: pause the animation, set anim.currentTime to the slider value.
+       Update the timeLabel text. */
+
+    scrubber.addEventListener('input', (e) => {
+      // EXERCISE: scrub the animation
+    });
+
+    /* EXERCISE 7d (Bonus): Add a second, composited animation.
+       Create another animation on the same dot that pulses its scale
+       with a different duration (800ms).
+       Use composite: 'add' so both animations combine.
+       Note: with 'add', scale(0) means "no change" and scale(0.3)
+       means "30% bigger" — the values are added, not multiplied! */
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 — Motion & Accessibility (Solution)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .a11y-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      width: 100%;
+      align-items: center;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 200px;
+      border-radius: var(--radius);
+      background: linear-gradient(
+        135deg,
+        var(--color-accent),
+        var(--color-warning),
+        var(--color-success),
+        var(--color-accent)
+      );
+      background-size: 400% 400%;
+      animation: gradient-shift 6s ease infinite;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--color-border);
+      border-top-color: var(--color-accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .notification {
+      background: var(--color-surface-hover);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      width: 300px;
+      transform: translateX(400px);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    .notification.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .bounce-arrow {
+      font-size: 2rem;
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* 10a: Respect OS-level reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg {
+        animation: none;
+      }
+
+      .spinner {
+        animation-duration: 4s;
+      }
+
+      .notification {
+        transition: opacity 0.2s ease;
+        transform: none;
+      }
+
+      .notification.visible {
+        transform: none;
+      }
+
+      .bounce-arrow {
+        animation: none;
+      }
+    }
+
+    /* 10b: Manual toggle via data attribute */
+    html[data-reduce-motion="true"] .hero-bg {
+      animation: none;
+    }
+
+    html[data-reduce-motion="true"] .spinner {
+      animation-duration: 4s;
+    }
+
+    html[data-reduce-motion="true"] .notification {
+      transition: opacity 0.2s ease;
+      transform: none;
+    }
+
+    html[data-reduce-motion="true"] .notification.visible {
+      transform: none;
+    }
+
+    html[data-reduce-motion="true"] .bounce-arrow {
+      animation: none;
+    }
+
+    .motion-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+
+    .motion-toggle input {
+      accent-color: var(--color-accent);
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>10 — Motion & Accessibility (Solution)</h1>
+    <p class="subtitle">Respect user preferences — not everyone wants animation</p>
+
+    <div class="controls">
+      <button class="btn btn--accent" onclick="showNotification()">Show Notification</button>
+      <label class="motion-toggle">
+        <input type="checkbox" id="reduceMotionToggle" onchange="toggleReducedMotion(this.checked)">
+        Reduce motion
+      </label>
+    </div>
+
+    <div class="playground playground--tall">
+      <div class="a11y-demo">
+        <div class="hero-bg"></div>
+
+        <div style="display: flex; gap: 2rem; align-items: center;">
+          <div class="spinner"></div>
+          <div class="bounce-arrow">↓</div>
+        </div>
+
+        <div class="notification" id="notification">
+          New message received! This slides in from the right.
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> Use <code>@media (prefers-reduced-motion: reduce)</code> to detect
+      the OS-level setting. Always provide a manual toggle too. Functional motion (loading spinners)
+      should be slowed, not removed. Decorative motion should be removed entirely.
+    </div>
+  </div>
+
+  <script>
+    function showNotification() {
+      const el = document.getElementById('notification');
+      el.classList.add('visible');
+      setTimeout(() => el.classList.remove('visible'), 3000);
+    }
+
+    // 10c: Manual toggle
+    function toggleReducedMotion(enabled) {
+      if (enabled) {
+        document.documentElement.setAttribute('data-reduce-motion', 'true');
+        localStorage.setItem('reduce-motion', 'true');
+      } else {
+        document.documentElement.removeAttribute('data-reduce-motion');
+        localStorage.removeItem('reduce-motion');
+      }
+    }
+
+    // 10d: On-load check
+    (function init() {
+      const toggle = document.getElementById('reduceMotionToggle');
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Check localStorage first, then OS preference
+      if (localStorage.getItem('reduce-motion') === 'true' || mq.matches) {
+        document.documentElement.setAttribute('data-reduce-motion', 'true');
+        toggle.checked = true;
+      }
+
+      // 10e: Listen for changes to OS preference
+      // Only react if user hasn't set an explicit preference via the toggle
+      mq.addEventListener('change', (e) => {
+        if (localStorage.getItem('reduce-motion') !== null) return;
+
+        if (e.matches) {
+          document.documentElement.setAttribute('data-reduce-motion', 'true');
+          toggle.checked = true;
+        } else {
+          document.documentElement.removeAttribute('data-reduce-motion');
+          toggle.checked = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 — Scroll-Driven Animations (Solution)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* 5a: Scroll progress bar */
+    @keyframes scroll-progress {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    .progress-bar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--color-accent);
+      z-index: 10;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll();
+    }
+
+    .playground--scroll {
+      padding: 0;
+    }
+
+    /* 5b: Fade-in cards on scroll into view */
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-card {
+      background: var(--color-surface-hover);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 1rem 0;
+      width: 100%;
+      animation: fade-in-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* 5c: Parallax circle */
+    @keyframes parallax-drift {
+      from { transform: translateY(60px); }
+      to   { transform: translateY(-60px); }
+    }
+
+    .parallax-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--color-warning);
+      opacity: 0.3;
+      margin: 4rem auto;
+      animation: parallax-drift linear;
+      animation-timeline: view();
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>05 — Scroll-Driven Animations (Solution)</h1>
+    <p class="subtitle">Tie animations to scroll position — no JavaScript needed</p>
+
+    <div class="playground playground--scroll">
+      <div class="progress-bar"></div>
+
+      <div style="padding: 1rem; width: 100%;">
+        <div class="scroll-card">
+          <h3>Card 1</h3>
+          <p>Scroll down to see the animations trigger as cards enter the viewport.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 2</h3>
+          <p>Each card fades in and slides up as it enters view.</p>
+        </div>
+        <div class="parallax-circle"></div>
+        <div class="scroll-card">
+          <h3>Card 3</h3>
+          <p>The progress bar at the top tracks your scroll position.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 4</h3>
+          <p>All of this is done purely in CSS — no JavaScript involved.</p>
+        </div>
+        <div class="parallax-circle"></div>
+        <div class="scroll-card">
+          <h3>Card 5</h3>
+          <p>Scroll-driven animations are a powerful modern CSS feature.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 6</h3>
+          <p>They replace many libraries that used IntersectionObserver or scroll listeners.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 7</h3>
+          <p>The animation-range property controls when the animation starts and ends.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 8</h3>
+          <p>You made it to the end!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> <code>animation-timeline: scroll()</code> ties animation progress to scroll position.
+      <code>animation-timeline: view()</code> ties it to an element's visibility in the scrollport.
+      <code>animation-range: entry</code> / <code>exit</code> / <code>contain</code> controls the active zone.
+    </div>
+  </div>
+</body>
+</html>

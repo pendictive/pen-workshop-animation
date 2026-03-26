@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 — The FLIP Technique (Solution)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .grid {
+      display: grid;
+      gap: 0.75rem;
+      width: 100%;
+      transition: none;
+    }
+
+    .grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .grid--2 { grid-template-columns: repeat(2, 1fr); }
+    .grid--1 { grid-template-columns: 1fr; }
+
+    .grid__item {
+      background: var(--color-accent);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>06 — The FLIP Technique (Solution)</h1>
+    <p class="subtitle">Animate layout changes at 60fps: First, Last, Invert, Play</p>
+
+    <div class="controls">
+      <button class="btn btn--accent" onclick="changeLayout('grid--3')">3 Columns</button>
+      <button class="btn" onclick="changeLayout('grid--2')">2 Columns</button>
+      <button class="btn" onclick="changeLayout('grid--1')">1 Column</button>
+      <button class="btn" onclick="shuffleItems()">Shuffle</button>
+    </div>
+
+    <div class="playground">
+      <div class="grid grid--3" id="grid">
+        <div class="grid__item">A</div>
+        <div class="grid__item">B</div>
+        <div class="grid__item">C</div>
+        <div class="grid__item">D</div>
+        <div class="grid__item">E</div>
+        <div class="grid__item">F</div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>FLIP stands for:</strong><br>
+      <strong>F</strong>irst — record current positions<br>
+      <strong>L</strong>ast — make the change, record new positions<br>
+      <strong>I</strong>nvert — transform elements back to where they were<br>
+      <strong>P</strong>lay — animate the transform away so they fly to the new spot
+    </div>
+  </div>
+
+  <script>
+    const grid = document.getElementById('grid');
+
+    function flipAnimate(elements, changeFn) {
+      // FIRST: snapshot current positions
+      const firstRects = elements.map(el => el.getBoundingClientRect());
+
+      // Execute the layout change
+      changeFn();
+
+      // LAST: snapshot new positions
+      const lastRects = elements.map(el => el.getBoundingClientRect());
+
+      // INVERT and PLAY
+      elements.forEach((el, i) => {
+        // Cancel any in-flight FLIP animation so rapid clicks don't conflict
+        el.getAnimations().forEach(a => a.cancel());
+
+        const deltaX = firstRects[i].left - lastRects[i].left;
+        const deltaY = firstRects[i].top - lastRects[i].top;
+
+        if (deltaX === 0 && deltaY === 0) return;
+
+        // Invert: move element back to where it was
+        // Play: animate to its new position using WAAPI
+        el.animate([
+          { transform: `translate(${deltaX}px, ${deltaY}px)` },
+          { transform: 'translate(0, 0)' }
+        ], {
+          duration: 350,
+          easing: 'cubic-bezier(0.2, 0, 0, 1)',
+        });
+      });
+    }
+
+    function changeLayout(className) {
+      const items = [...grid.children];
+      flipAnimate(items, () => {
+        grid.className = 'grid ' + className;
+      });
+    }
+
+    function shuffleItems() {
+      const items = [...grid.children];
+      flipAnimate(items, () => {
+        // Fisher-Yates shuffle
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+        // Re-append in shuffled order
+        items.forEach(item => grid.appendChild(item));
+      });
+    }
+  </script>
+</body>
+</html>

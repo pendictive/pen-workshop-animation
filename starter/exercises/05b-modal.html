@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05b — Modal Transitions</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* ---- Overlay ---- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+
+      /* Hidden by default */
+      opacity: 0;
+      visibility: hidden;
+
+      /* EXERCISE 5b-a: Add a transition so the overlay fades in.
+         Transition both opacity and visibility over 300ms ease. */
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ---- Modal card ---- */
+    .modal-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      width: 90%;
+      max-width: 440px;
+      position: relative;
+
+      /* Hidden by default — offset down and slightly scaled */
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+
+      /* EXERCISE 5b-a: Add a transition for opacity and transform.
+         Use 400ms with a bounce easing:
+         cubic-bezier(0.34, 1.56, 0.64, 1)
+         Add a slight delay (50ms) so the card enters after the overlay. */
+    }
+
+    .modal-overlay.open .modal-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ---- Card content styling ---- */
+    .modal-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-card p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+    }
+
+    /* EXERCISE 5b-c (Bonus): Add a @starting-style block so the modal
+       animates on its very first render, not just on class toggling.
+       Inside @starting-style, set .modal-overlay.open to opacity: 0
+       and .modal-overlay.open .modal-card to opacity: 0 and
+       transform: translateY(20px) scale(0.95). */
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>05b — Modal Transitions</h1>
+    <p class="subtitle">Bridge CSS transitions and JS by using classList.toggle() to drive CSS-powered animation</p>
+
+    <div class="controls">
+      <button class="btn btn--accent" onclick="openModal()">Open Modal</button>
+    </div>
+
+    <div class="playground">
+      <p style="color: var(--color-text-muted); font-size: 0.9rem;">
+        Click the button above to open the modal. The overlay and card should animate in smoothly.
+      </p>
+    </div>
+
+    <div class="hint">
+      <strong>Key idea:</strong> All animation lives in CSS via <code>transition</code>.
+      JavaScript's only job is to add or remove a class (<code>.open</code>) using
+      <code>classList.toggle()</code>. This is the simplest pattern for interactive
+      animations — CSS handles the motion, JS handles the state.
+      <br><br>
+      <strong>Bounce easing:</strong> <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code>
+      has a Y2 value above 1, which makes the animation overshoot its target and
+      settle back — perfect for modals that "pop" into view.
+    </div>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal the solution</summary>
+      <pre><code>/* Overlay transition */
+.modal-overlay {
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+/* Modal card transition (with bounce + delay) */
+.modal-card {
+  transition: opacity 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 50ms,
+              transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 50ms;
+}
+
+/* JS — that's it! */
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+/* Bonus: @starting-style */
+@starting-style {
+  .modal-overlay.open {
+    opacity: 0;
+  }
+  .modal-overlay.open .modal-card {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+}</code></pre>
+    </details>
+  </div>
+
+  <!-- Modal markup — lives outside .exercise-page so it can overlay the full viewport -->
+  <div class="modal-overlay" id="modal" onclick="if (event.target === this) closeModal()">
+    <div class="modal-card">
+      <h2>Confirm Changes</h2>
+      <p>
+        You have unsaved edits in your workspace. Would you like to save
+        them before continuing? This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn btn--accent" onclick="closeModal()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* EXERCISE 5b-b: Implement openModal() and closeModal().
+       Each function should add or remove the "open" class
+       on the modal overlay element.
+
+       That's all the JS you need — the CSS transitions handle the rest. */
+
+    function openModal() {
+      // Add the "open" class to the overlay
+    }
+
+    function closeModal() {
+      // Remove the "open" class from the overlay
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 — CSS Transforms</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .transform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 120px);
+      gap: 1.5rem;
+    }
+
+    .box {
+      width: 120px;
+      height: 120px;
+      background: var(--color-accent);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      transition: transform 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Ghost outline shows the original position — proves transforms don't affect layout */
+    .box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .box:hover::before {
+      opacity: 1;
+    }
+
+    /* EXERCISE 2a: On hover, translate the first box 20px up (negative Y) */
+    .box--translate:hover {
+    }
+
+    /* EXERCISE 2b: On hover, rotate the second box 45 degrees */
+    .box--rotate:hover {
+    }
+
+    /* EXERCISE 2c: On hover, scale the third box to 1.2 */
+    .box--scale:hover {
+    }
+
+    /* EXERCISE 2d: On hover, skew the fourth box 10deg on X axis */
+    .box--skew:hover {
+    }
+
+    /* EXERCISE 2e: On hover, COMBINE transforms on the fifth box:
+       translate up 10px, rotate 15deg, and scale to 1.1.
+       Order matters! Try changing the order and observe the difference. */
+    .box--combined:hover {
+    }
+
+    /* EXERCISE 2f: transform-origin changes the pivot point.
+       Set origin to "top left" and rotate 20deg on hover. */
+    .box--origin {
+    }
+    .box--origin:hover {
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>02 — CSS Transforms</h1>
+    <p class="subtitle">Move, rotate, scale, and skew elements without triggering layout</p>
+
+    <div class="playground" style="overflow: visible;">
+      <div class="transform-grid">
+        <div class="box box--translate">Translate</div>
+        <div class="box box--rotate">Rotate</div>
+        <div class="box box--scale">Scale</div>
+        <div class="box box--skew">Skew</div>
+        <div class="box box--combined">Combined</div>
+        <div class="box box--origin">Origin</div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> Transforms don't affect layout — the browser composites them on the GPU.
+      This makes them <em>much</em> cheaper than animating <code>width</code>, <code>top</code>, or <code>margin</code>.
+      Stick to <code>transform</code> and <code>opacity</code> for smooth 60fps animations.
+    </div>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 2a</summary>
+      <pre><code>/* 2a — .box--translate:hover */
+transform: translateY(-20px);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 2b</summary>
+      <pre><code>/* 2b — .box--rotate:hover */
+transform: rotate(45deg);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 2c</summary>
+      <pre><code>/* 2c — .box--scale:hover */
+transform: scale(1.2);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 2d</summary>
+      <pre><code>/* 2d — .box--skew:hover */
+transform: skewX(10deg);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 2e</summary>
+      <pre><code>/* 2e — .box--combined:hover */
+transform: translateY(-10px) rotate(15deg) scale(1.1);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 2f</summary>
+      <pre><code>/* 2f — .box--origin */
+transform-origin: top left;
+
+/* .box--origin:hover */
+transform: rotate(20deg);</code></pre>
+    </details>
+  </div>
+</body>
+</html>

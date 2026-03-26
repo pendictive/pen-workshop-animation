@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 — Scroll-Driven Animations</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* EXERCISE 5a: Create a scroll progress bar.
+       The bar should go from width: 0% to width: 100%
+       as the user scrolls the .playground--scroll container.
+       Use: animation-timeline: scroll()
+       Use fill-mode "both" so the bar retains its animated width
+       at the start and end of the scroll range.
+       Shorthand example: animation: <name> linear both; */
+
+    .progress-bar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--color-accent);
+      z-index: 10;
+      /* Apply the animation here */
+    }
+
+    /* Remove default padding so the progress bar spans edge-to-edge */
+    .playground--scroll {
+      padding: 0;
+    }
+
+    /* Define @keyframes scroll-progress: from width 0% to 100% */
+
+
+    /* EXERCISE 5b: Fade in cards as they enter the viewport.
+       Use animation-timeline: view() to trigger when each
+       .scroll-card enters the scrollport.
+       Animate from opacity 0 + translateY(30px) to opacity 1 + translateY(0).
+       Use fill-mode "both" so cards stay visible after animating in.
+       Use animation-range: entry 0% entry 100% to run the
+       animation across the full entry phase. */
+
+    .scroll-card {
+      background: var(--color-surface-hover);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 1rem 0;
+      width: 100%;
+      /* Apply the view-based animation here */
+    }
+
+    /* Define @keyframes fade-in-up */
+
+
+    /* EXERCISE 5c (Bonus): Add a parallax-like effect.
+       Make the .parallax-circle move at a different rate than the scroll.
+       1. Define @keyframes parallax-drift that translates from
+          translateY(60px) to translateY(-60px).
+       2. Apply it with animation: parallax-drift linear;
+       3. Use animation-timeline: view() so the drift is
+          driven by the circle's visibility in the scrollport.
+       (No fill-mode needed — the circle has no start/end state to hold.) */
+
+    .parallax-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--color-warning);
+      opacity: 0.3;
+      margin: 4rem auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>05 — Scroll-Driven Animations</h1>
+    <p class="subtitle">Tie animations to scroll position — no JavaScript needed</p>
+
+    <div class="playground playground--scroll">
+      <div class="progress-bar"></div>
+
+      <div style="padding: 1rem; width: 100%;">
+        <div class="scroll-card">
+          <h3>Card 1</h3>
+          <p>Scroll down to see the animations trigger as cards enter the viewport.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 2</h3>
+          <p>Each card fades in and slides up as it enters view.</p>
+        </div>
+        <div class="parallax-circle"></div>
+        <div class="scroll-card">
+          <h3>Card 3</h3>
+          <p>The progress bar at the top tracks your scroll position.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 4</h3>
+          <p>All of this is done purely in CSS — no JavaScript involved.</p>
+        </div>
+        <div class="parallax-circle"></div>
+        <div class="scroll-card">
+          <h3>Card 5</h3>
+          <p>Scroll-driven animations are a powerful modern CSS feature.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 6</h3>
+          <p>They replace many libraries that used IntersectionObserver or scroll listeners.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 7</h3>
+          <p>The animation-range property controls when the animation starts and ends.</p>
+        </div>
+        <div class="scroll-card">
+          <h3>Card 8</h3>
+          <p>You made it to the end!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> <code>animation-timeline: scroll()</code> ties animation progress to scroll position.
+      <code>animation-timeline: view()</code> ties it to an element's visibility in the scrollport.
+      <code>animation-range: entry</code> / <code>exit</code> / <code>contain</code> controls the active zone.
+      <br><em>Note: Supported in Chrome 115+, Edge 115+, Firefox 130+, and Safari 18.4+.</em>
+    </div>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 5a</summary>
+      <pre><code>/* 5a — keyframes + progress bar */
+@keyframes scroll-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+.progress-bar {
+  animation: scroll-progress linear both;
+  animation-timeline: scroll();
+}</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 5b</summary>
+      <pre><code>/* 5b — keyframes + fade-in cards */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-card {
+  animation: fade-in-up linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 5c</summary>
+      <pre><code>/* 5c — parallax */
+@keyframes parallax-drift {
+  from { transform: translateY(60px); }
+  to   { transform: translateY(-60px); }
+}
+
+.parallax-circle {
+  animation: parallax-drift linear;
+  animation-timeline: view();
+}</code></pre>
+    </details>
+  </div>
+</body>
+</html>

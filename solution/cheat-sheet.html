@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet — Animation Workshop</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .cheat-sheet {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .cheat-sheet h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .cheat-sheet .subtitle {
+      color: var(--color-text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .cheat-sheet .back {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ref-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ref-card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-accent-light);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.01em;
+    }
+
+    .ref-card pre {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--color-text-muted);
+      flex: 1;
+    }
+
+    .ref-card code {
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    }
+
+    .ref-card table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .ref-card th,
+    .ref-card td {
+      text-align: left;
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .ref-card th {
+      color: var(--color-text);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ref-card td {
+      color: var(--color-text-muted);
+    }
+
+    .ref-card td code {
+      color: var(--color-accent-light);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="cheat-sheet">
+    <a href="index.html" class="back">&larr; Back to exercises</a>
+    <h1>Animation Cheat Sheet</h1>
+    <p class="subtitle">Quick reference for every concept in the workshop</p>
+
+    <div class="card-grid">
+
+      <!-- 1. CSS Transitions -->
+      <div class="ref-card">
+        <h2>CSS Transitions</h2>
+        <pre><code>/* Shorthand */
+transition: property duration easing delay;
+
+/* Prefer listing specific properties */
+transition: transform 300ms ease,
+            opacity 300ms ease;
+
+/* Avoid: transition: all 300ms ease; */
+
+/* Individual properties */
+transition-property: transform, opacity;
+transition-duration: 300ms;
+transition-timing-function: ease;
+transition-delay: 0ms;</code></pre>
+      </div>
+
+      <!-- 2. Performant Properties -->
+      <div class="ref-card">
+        <h2>Performant Properties</h2>
+        <pre><code>/* Compositor-only (fast, no repaint) */
+transform: ...;
+opacity: ...;
+
+/* Triggers layout — avoid animating */
+width, height, margin, padding,
+top, left, right, bottom, font-size
+
+/* Triggers paint — avoid animating */
+background, color, border, box-shadow
+
+/* Promote to own layer */
+will-change: transform;
+/* Remove when animation ends */</code></pre>
+      </div>
+
+      <!-- 3. CSS Transforms -->
+      <div class="ref-card">
+        <h2>CSS Transforms</h2>
+        <pre><code>/* Translate */
+transform: translateX(100px);
+transform: translateY(-50%);
+transform: translate(X, Y);
+transform: translate3d(X, Y, Z);
+
+/* Rotate */
+transform: rotate(45deg);
+transform: rotate3d(1, 0, 0, 45deg);
+
+/* Scale */
+transform: scale(1.5);
+transform: scale(1.2, 0.8);
+
+/* Skew */
+transform: skew(10deg, 5deg);
+
+/* Combine (order matters!) */
+transform: translate(50px) rotate(45deg) scale(1.2);
+
+/* Origin */
+transform-origin: center;       /* default */
+transform-origin: top left;
+transform-origin: 50% 100%;</code></pre>
+      </div>
+
+      <!-- 4. Easing Quick Reference -->
+      <div class="ref-card">
+        <h2>Easing Quick Reference</h2>
+        <table>
+          <thead>
+            <tr><th>Easing</th><th>Use case</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ease</code></td><td>General default</td></tr>
+            <tr><td><code>ease-in</code></td><td>Elements exiting</td></tr>
+            <tr><td><code>ease-out</code></td><td>Elements entering</td></tr>
+            <tr><td><code>ease-in-out</code></td><td>Looping / symmetrical</td></tr>
+            <tr><td><code>linear</code></td><td>Progress bars, scroll</td></tr>
+            <tr><td><code>cubic-bezier(x1,y1,x2,y2)</code></td><td>Custom curves</td></tr>
+            <tr><td><code>cubic-bezier(.34,1.56,.64,1)</code></td><td>Bouncy overshoot</td></tr>
+            <tr><td><code>steps(4, jump-end)</code></td><td>Sprite sheets</td></tr>
+            <tr><td><code>linear(0, 0.8, 1, 0.95, 1)</code></td><td>CSS spring-like</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5. @keyframes -->
+      <div class="ref-card">
+        <h2>@keyframes &amp; animation</h2>
+        <pre><code>@keyframes slide-in {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1);   }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1);   }
+}
+
+/* Shorthand */
+animation: name duration easing delay
+           iterations direction fill-mode;
+
+animation: slide-in 600ms ease-out forwards;
+animation: pulse 1s ease-in-out infinite;
+
+/* fill-mode */
+forwards   /* keep final keyframe */
+backwards  /* apply first keyframe during delay */
+both       /* forwards + backwards */</code></pre>
+      </div>
+
+      <!-- 6. Scroll-Driven Animations -->
+      <div class="ref-card">
+        <h2>Scroll-Driven Animations</h2>
+        <pre><code>/* Scroll progress (0% to 100% of scroll) */
+animation: progress linear both;
+animation-timeline: scroll();
+/* scroll(root | nearest | self) */
+
+/* View progress (element in viewport) */
+animation: reveal linear both;
+animation-timeline: view();
+
+/* Control when animation is active */
+animation-range: entry 0% cover 50%;
+
+/* Named timelines */
+.scroller {
+  scroll-timeline-name: --my-scroll;
+  scroll-timeline-axis: y;
+}
+.child {
+  animation-timeline: --my-scroll;
+}
+
+/* View timeline */
+.item {
+  view-timeline-name: --item;
+  animation-timeline: --item;
+  animation-range: entry cover;
+}</code></pre>
+      </div>
+
+      <!-- 7. FLIP Pattern -->
+      <div class="ref-card">
+        <h2>FLIP Pattern</h2>
+        <pre><code>// F — First: record starting position
+const first = el.getBoundingClientRect();
+
+// L — Last: apply DOM change
+el.classList.toggle('expanded');
+const last = el.getBoundingClientRect();
+
+// I — Invert: calculate &amp; apply delta
+const dx = first.left - last.left;
+const dy = first.top  - last.top;
+const dw = first.width  / last.width;
+const dh = first.height / last.height;
+
+el.style.transform =
+  `translate(${dx}px, ${dy}px) scale(${dw}, ${dh})`;
+
+// P — Play: animate to identity
+requestAnimationFrame(() => {
+  el.style.transition = 'transform 350ms ease';
+  el.style.transform = '';
+});
+
+// Clean up
+el.addEventListener('transitionend', () => {
+  el.style.transition = '';
+}, { once: true });</code></pre>
+      </div>
+
+      <!-- 8. Web Animations API -->
+      <div class="ref-card">
+        <h2>Web Animations API</h2>
+        <pre><code>// element.animate(keyframes, options)
+const anim = el.animate([
+  { transform: 'translateY(0)',   opacity: 1 },
+  { transform: 'translateY(80px)', opacity: 0 }
+], {
+  duration: 500,
+  easing: 'ease-out',
+  fill: 'forwards',
+  iterations: 1,      // Infinity for loop
+  direction: 'normal', // alternate, reverse
+});
+
+// Playback control
+anim.play();
+anim.pause();
+anim.reverse();
+anim.cancel();
+anim.finish();
+
+// Scrub manually
+anim.currentTime = 250; // ms
+
+// Events
+anim.onfinish = () => { ... };
+anim.oncancel = () => { ... };
+await anim.finished; // promise
+
+// Get all running animations
+el.getAnimations();</code></pre>
+      </div>
+
+      <!-- 9. Spring Physics -->
+      <div class="ref-card">
+        <h2>Spring Physics</h2>
+        <pre><code>// Force = -stiffness * displacement
+//       - damping * velocity
+
+const stiffness = 200; // spring tension
+const damping   = 10;  // friction
+const mass      = 1;
+
+let pos = startPos;
+let velocity = 0;
+
+function tick() {
+  const displacement = pos - target;
+  const springForce  = -stiffness * displacement;
+  const dampForce    = -damping * velocity;
+  const accel = (springForce + dampForce) / mass;
+
+  velocity += accel * dt;
+  pos      += velocity * dt;
+
+  el.style.transform = `translateX(${pos}px)`;
+
+  // Stop when settled
+  if (Math.abs(velocity) < 0.01
+   &amp;&amp; Math.abs(displacement) < 0.1) return;
+
+  requestAnimationFrame(tick);
+}
+tick();</code></pre>
+      </div>
+
+      <!-- 10. Accessibility -->
+      <div class="ref-card">
+        <h2>Accessibility</h2>
+        <pre><code>/* Respect OS motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* JS detection */
+const reduced = matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
+
+/* Manual toggle pattern */
+&lt;button id="motion-toggle"&gt;
+  Reduce motion
+&lt;/button&gt;
+
+document.getElementById('motion-toggle')
+  .addEventListener('click', () => {
+    document.documentElement
+      .classList.toggle('reduce-motion');
+  });
+
+.reduce-motion * {
+  animation: none !important;
+  transition: none !important;
+}</code></pre>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

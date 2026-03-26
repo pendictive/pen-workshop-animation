@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 — CSS Transforms (Solution)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .transform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 120px);
+      gap: 1.5rem;
+    }
+
+    .box {
+      width: 120px;
+      height: 120px;
+      background: var(--color-accent);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      transition: transform 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Ghost outline shows the original position — proves transforms don't affect layout */
+    .box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .box:hover::before {
+      opacity: 1;
+    }
+
+    /* 2a: Translate up */
+    .box--translate:hover {
+      transform: translateY(-20px);
+    }
+
+    /* 2b: Rotate */
+    .box--rotate:hover {
+      transform: rotate(45deg);
+    }
+
+    /* 2c: Scale */
+    .box--scale:hover {
+      transform: scale(1.2);
+    }
+
+    /* 2d: Skew */
+    .box--skew:hover {
+      transform: skewX(10deg);
+    }
+
+    /* 2e: Combined — order matters! */
+    .box--combined:hover {
+      transform: translateY(-10px) rotate(15deg) scale(1.1);
+    }
+
+    /* 2f: Custom transform-origin */
+    .box--origin {
+      transform-origin: top left;
+    }
+    .box--origin:hover {
+      transform: rotate(20deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>02 — CSS Transforms (Solution)</h1>
+    <p class="subtitle">Move, rotate, scale, and skew elements without triggering layout</p>
+
+    <div class="playground" style="overflow: visible;">
+      <div class="transform-grid">
+        <div class="box box--translate">Translate</div>
+        <div class="box box--rotate">Rotate</div>
+        <div class="box box--scale">Scale</div>
+        <div class="box box--skew">Skew</div>
+        <div class="box box--combined">Combined</div>
+        <div class="box box--origin">Origin</div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> Transforms don't affect layout — the browser composites them on the GPU.
+      This makes them <em>much</em> cheaper than animating <code>width</code>, <code>top</code>, or <code>margin</code>.
+      Stick to <code>transform</code> and <code>opacity</code> for smooth 60fps animations.
+    </div>
+  </div>
+</body>
+</html>

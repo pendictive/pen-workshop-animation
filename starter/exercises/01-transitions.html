@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 — CSS Transitions</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .card {
+      width: 200px;
+      height: 260px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      /* EXERCISE 1a: Add a transition for background-color, border-color, and box-shadow.
+         Use a duration that feels snappy but not instant (~200-300ms). */
+    }
+
+    .card:hover {
+      /* EXERCISE 1b: Change background-color to var(--color-surface-hover),
+         border-color to var(--color-accent),
+         and add a box-shadow glow: 0 0 20px rgba(108, 99, 255, 0.3) */
+    }
+
+    .card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      /* EXERCISE 1c: Add a transition for transform (~300ms) */
+    }
+
+    .card:hover .card__icon {
+      /* EXERCISE 1d: Scale the icon up to 1.15 on card hover */
+    }
+
+    .card__label {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      /* EXERCISE 1e: Add a transition for color (~250ms) */
+    }
+
+    .card:hover .card__label {
+      /* EXERCISE 1f: Change color to var(--color-text) */
+    }
+
+    /* --- Bonus: Multi-property with different durations --- */
+
+    .toggle-bar {
+      position: absolute;
+      bottom: 2rem;
+      width: 300px;
+      height: 48px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      cursor: pointer;
+      /* EXERCISE 1g (Bonus): Transition background, border-color, and width
+         with DIFFERENT durations: width should be slower (400ms),
+         colors faster (150ms) */
+    }
+
+    .toggle-bar.active {
+      width: 360px;
+      background: var(--color-accent);
+      border-color: var(--color-accent-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>01 — CSS Transitions</h1>
+    <p class="subtitle">Make state changes feel smooth by transitioning between property values</p>
+
+    <div class="playground">
+      <div class="card">
+        <div class="card__icon"></div>
+        <span class="card__label">Hover me</span>
+      </div>
+
+      <div class="toggle-bar" onclick="this.classList.toggle('active')"></div>
+    </div>
+
+    <div class="hint">
+      <strong>Key concepts:</strong> <code>transition-property</code>, <code>transition-duration</code>,
+      <code>transition-timing-function</code>, <code>transition-delay</code>.
+      The shorthand is <code>transition: property duration timing-function delay</code>.
+      You can comma-separate multiple properties with different settings.
+    </div>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 1a</summary>
+      <pre><code>/* 1a */
+transition: background-color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 1b</summary>
+      <pre><code>/* 1b */
+background-color: var(--color-surface-hover);
+border-color: var(--color-accent);
+box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 1c + 1d</summary>
+      <pre><code>/* 1c — on .card__icon */
+transition: transform 0.3s ease;
+
+/* 1d — on .card:hover .card__icon */
+transform: scale(1.15);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 1e + 1f</summary>
+      <pre><code>/* 1e — on .card__label */
+transition: color 0.25s ease;
+
+/* 1f — on .card:hover .card__label */
+color: var(--color-text);</code></pre>
+    </details>
+
+    <details class="solution-reveal">
+      <summary>Stuck? Reveal solution for 1g</summary>
+      <pre><code>/* 1g — on .toggle-bar */
+transition: width 0.4s ease,
+            background 0.15s ease,
+            border-color 0.15s ease;</code></pre>
+    </details>
+  </div>
+</body>
+</html>

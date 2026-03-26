@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 — Spring Physics (Solution)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .spring-demo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .spring-ball {
+      width: 60px;
+      height: 60px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .spring-ball:active {
+      cursor: grabbing;
+    }
+
+    .spring-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .spring-controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .spring-controls input[type="range"] {
+      accent-color: var(--color-accent);
+    }
+
+    .spring-controls .value {
+      font-size: 0.75rem;
+      color: var(--color-accent);
+      text-align: center;
+    }
+
+    .trail-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="exercise-page">
+    <a href="../index.html" class="back">&larr; Back to exercises</a>
+    <h1>08 — Spring Physics (Solution)</h1>
+    <p class="subtitle">Mass, stiffness, and damping — why springs feel natural</p>
+
+    <div class="controls">
+      <button class="btn btn--accent" onclick="triggerSpring()">Boing!</button>
+      <button class="btn" onclick="resetSpring()">Reset</button>
+    </div>
+
+    <div class="playground playground--tall">
+      <canvas class="trail-canvas" id="canvas"></canvas>
+      <div class="spring-ball" id="ball"></div>
+
+      <div class="spring-controls" style="position: absolute; bottom: 1rem;">
+        <label>
+          Stiffness (k)
+          <input type="range" id="stiffness" min="50" max="800" value="200">
+          <span class="value" id="stiffnessVal">200</span>
+        </label>
+        <label>
+          Damping (b)
+          <input type="range" id="damping" min="1" max="50" value="10">
+          <span class="value" id="dampingVal">10</span>
+        </label>
+        <label>
+          Mass (m)
+          <input type="range" id="mass" min="1" max="20" value="5">
+          <span class="value" id="massVal">5</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Spring equation:</strong> <code>F = -k * x - b * v</code><br>
+      <code>k</code> = stiffness, <code>b</code> = damping, <code>x</code> = displacement, <code>v</code> = velocity.
+    </div>
+  </div>
+
+  <script>
+    const ball = document.getElementById('ball');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let position = 0;
+    let velocity = 0;
+    let animating = false;
+    let lastTime = 0;
+    let rafId = 0;   // track the pending rAF so we can cancel it
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function getParams() {
+      const stiffness = +document.getElementById('stiffness').value;
+      const damping = +document.getElementById('damping').value;
+      const mass = +document.getElementById('mass').value;
+      document.getElementById('stiffnessVal').textContent = stiffness;
+      document.getElementById('dampingVal').textContent = damping;
+      document.getElementById('massVal').textContent = mass;
+      return { stiffness, damping, mass };
+    }
+
+    document.querySelectorAll('.spring-controls input').forEach(input => {
+      input.addEventListener('input', getParams);
+    });
+
+    // 8a: Spring simulation
+    let settledFrames = 0;
+    const SETTLED_THRESHOLD = 5;  // require N consecutive settled frames
+
+    function simulate(timestamp) {
+      if (!animating) return;
+
+      if (!lastTime) lastTime = timestamp;
+      const dt = Math.min((timestamp - lastTime) / 1000, 0.032);
+      lastTime = timestamp;
+
+      const { stiffness, damping, mass } = getParams();
+
+      // F = -k * x - b * v
+      const force = -stiffness * position - damping * velocity;
+      const acceleration = force / mass;
+      velocity += acceleration * dt;
+      position += velocity * dt;
+
+      ball.style.transform = `translateY(${position}px)`;
+
+      drawTrail(timestamp);
+
+      // Check if settled (require several consecutive frames to avoid premature stop)
+      if (Math.abs(velocity) < 0.1 && Math.abs(position) < 0.1) {
+        settledFrames++;
+        if (settledFrames >= SETTLED_THRESHOLD) {
+          animating = false;
+          position = 0;
+          velocity = 0;
+          ball.style.transform = 'translateY(0)';
+          return;
+        }
+      } else {
+        settledFrames = 0;
+      }
+
+      rafId = requestAnimationFrame(simulate);
+    }
+
+    function startSimulation() {
+      cancelAnimationFrame(rafId);
+      animating = true;
+      lastTime = 0;
+      settledFrames = 0;
+      rafId = requestAnimationFrame(simulate);
+    }
+
+    function triggerSpring() {
+      position = -200;
+      velocity = 0;
+      trailPoints = [];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      startSimulation();
+    }
+
+    function resetSpring() {
+      cancelAnimationFrame(rafId);
+      animating = false;
+      position = 0;
+      velocity = 0;
+      ball.style.transform = 'translateY(0)';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    let trailPoints = [];
+    function drawTrail(timestamp) {
+      trailPoints.push({ t: timestamp, y: position });
+      if (trailPoints.length > 200) trailPoints.shift();
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(108, 99, 255, 0.3)';
+      ctx.lineWidth = 2;
+
+      trailPoints.forEach((p, i) => {
+        const x = (i / trailPoints.length) * canvas.width;
+        const y = canvas.height / 2 + p.y;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+
+      ctx.stroke();
+    }
+
+    // 8b: Drag interaction
+    let dragging = false;
+    let dragStartY = 0;
+    let lastDragY = 0;
+    let lastDragTime = 0;
+
+    ball.addEventListener('pointerdown', (e) => {
+      cancelAnimationFrame(rafId);
+      animating = false;
+      dragging = true;
+      ball.setPointerCapture(e.pointerId);
+      dragStartY = e.clientY - position;
+      lastDragY = e.clientY;
+      lastDragTime = performance.now();
+      ball.style.cursor = 'grabbing';
+    });
+
+    ball.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      position = e.clientY - dragStartY;
+      ball.style.transform = `translateY(${position}px)`;
+
+      const now = performance.now();
+      const dt = (now - lastDragTime) / 1000;
+      if (dt > 0.004) {  // Require ~4ms between samples to avoid velocity spikes
+        velocity = (e.clientY - lastDragY) / dt;
+        velocity = Math.max(-3000, Math.min(3000, velocity));  // Clamp to sane range
+        lastDragY = e.clientY;
+        lastDragTime = now;
+      }
+    });
+
+    ball.addEventListener('pointerup', () => {
+      dragging = false;
+      ball.style.cursor = 'grab';
+      // Start spring simulation from current position/velocity
+      trailPoints = [];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      startSimulation();
+    });
+  </script>
+</body>
+</html>
